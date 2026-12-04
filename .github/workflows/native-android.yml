@@ -1,7 +1,7 @@
 name: スマホアプリ（Android）を作る
 
 # native/ のアプリを Android 用ファイル（APK）にする。
-# できた APK は、この実行のページ下の「Artifacts」からダウンロードしてスマホに入れられる。
+# できた APK は「試し版（android-preview）」に置く。スマホでリンクを押すだけでダウンロードできる。
 on:
   workflow_dispatch:
   push:
@@ -14,6 +14,9 @@ on:
 concurrency:
   group: native-android-${{ github.ref }}
   cancel-in-progress: true
+
+permissions:
+  contents: write
 
 jobs:
   apk:
@@ -51,3 +54,11 @@ jobs:
           name: kotoba-zukan-android
           path: native/android/app/build/outputs/apk/release/*.apk
           retention-days: 30
+      - name: 試し版として置く（スマホで押すだけでダウンロード）
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp native/android/app/build/outputs/apk/release/app-release.apk kotoba-zukan.apk
+          gh release delete android-preview --yes --cleanup-tag || true
+          gh release create android-preview kotoba-zukan.apk --prerelease --target "$GITHUB_SHA" \
+            --title "Android 試し版" --notes "スマホにそのまま入れて試すための版です（ストア版ではありません）。"
