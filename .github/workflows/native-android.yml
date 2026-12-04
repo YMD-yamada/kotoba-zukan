@@ -1,0 +1,53 @@
+name: スマホアプリ（Android）を作る
+
+# native/ のアプリを Android 用ファイル（APK）にする。
+# できた APK は、この実行のページ下の「Artifacts」からダウンロードしてスマホに入れられる。
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'native/**'
+      - 'src/**'
+      - 'scripts/build-native.mjs'
+      - '.github/workflows/native-android.yml'
+
+concurrency:
+  group: native-android-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            native/package-lock.json
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - name: 画面をアプリ用の1ファイルにする
+        run: |
+          npm ci
+          npm run native:web
+      - name: アプリの部品を入れる
+        working-directory: native
+        run: |
+          npm ci
+          npx expo prebuild --platform android --no-install
+        env:
+          CI: '1'
+      - name: APK を作る
+        working-directory: native/android
+        run: ./gradlew assembleRelease --no-daemon -PreactNativeArchitectures=arm64-v8a,armeabi-v7a
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kotoba-zukan-android
+          path: native/android/app/build/outputs/apk/release/*.apk
+          retention-days: 30

@@ -26,3 +26,4 @@ dist
 *.sw?
 
 .vercel
+dist-native

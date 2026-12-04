@@ -12,8 +12,8 @@ createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <ErrorBoundary>
       <App />
-      {/* Electron（file://）では計測しない。Cookie なしの Vercel Web Analytics */}
-      {location.protocol.startsWith('http') && <Analytics />}
+      {/* Electron（file://）とスマホアプリ版では計測しない。Cookie なしの Vercel Web Analytics */}
+      {import.meta.env.MODE !== 'native' && location.protocol.startsWith('http') && <Analytics />}
     </ErrorBoundary>
   </StrictMode>,
 )

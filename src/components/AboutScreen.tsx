@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { TOTAL_WORDS } from '../data'
 import { VoicePanel } from './VoicePanel'
+import { isNativeApp, postToNative } from '../lib/native'
 
 const SHARE_URL = 'https://kotoba-zukan.vercel.app/'
 const SHARE_TEXT =
@@ -8,8 +9,13 @@ const SHARE_TEXT =
 
 export function AboutScreen({ onOpenBooks }: { onOpenBooks: () => void }) {
   const [shareNote, setShareNote] = useState('')
+  const native = isNativeApp()
 
   async function shareApp() {
+    if (postToNative({ type: 'share', text: `${SHARE_TEXT}\n${SHARE_URL}` })) {
+      setShareNote('共有メニューを開きました')
+      return
+    }
     try {
       if (navigator.share) {
         await navigator.share({ title: 'ちいさなことばずかん', text: SHARE_TEXT, url: SHARE_URL })
@@ -34,7 +40,7 @@ export function AboutScreen({ onOpenBooks }: { onOpenBooks: () => void }) {
       <VoicePanel />
       <div className="about__block">
         <h2>友だちに教える</h2>
-        <p>保護者の方どうしで共有できます。インストール不要で、ブラウザからすぐ遊べます。</p>
+        <p>保護者の方どうしで共有できます。{native ? 'ブラウザで開くウェブ版もあります。' : 'インストール不要で、ブラウザからすぐ遊べます。'}</p>
         <p className="about__url">
           <a href={SHARE_URL} target="_blank" rel="noreferrer">
             {SHARE_URL}
@@ -85,12 +91,23 @@ export function AboutScreen({ onOpenBooks }: { onOpenBooks: () => void }) {
       <div className="about__block">
         <h2>プライバシー</h2>
         <ul>
+          {native ? (
+            <>
+              <li>おきにいり・進捗・声の設定はこの端末の中にだけ保存され、外に送りません</li>
+              <li>ネットにつながなくても全部の機能が使えます。計測・広告・ログインは入れていません</li>
+              <li>音声は端末の読み上げ機能だけを使います</li>
+              <li>本の表紙の画像は、ネットにつながっているときだけ表示します</li>
+            </>
+          ) : (
+            <>
           <li>おきにいり・進捗・声の設定はブラウザの localStorage にだけ保存され、この端末から外に送りません</li>
           <li>ページが何回開かれたかだけを数える計測（Vercel Web Analytics。Cookie を使わず、個人は特定しません）を使っています。広告 SDK・行動トラッキング・ソーシャルログインは組み込んでいません</li>
           <li>音声は端末内の Web Speech API（読み上げ）のみ使用します</li>
           <li>
             見出しフォント取得のため Google Fonts へ接続します。フォント配信以外の目的で利用者を追跡する仕組みは入れていません
           </li>
+            </>
+          )}
           <li>外部サイト（Amazon・出版社）へ移動すると、各サイトのプライバシーポリシーが適用されます</li>
         </ul>
         <p>
