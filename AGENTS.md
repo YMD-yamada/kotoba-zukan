@@ -13,7 +13,7 @@
 Vite + React + TypeScript（PWA）。語彙は `src/data/words.ts`、画面は `src/components/`。
 - `native/` スマホアプリ（Expo SDK 57、iOS/Android）。`npm run native:web` で画面を `native/src/appHtml.generated.ts` に書き出し、WebView でネットなしに開く。読み上げ・共有・外部リンクは `src/lib/native.ts` の橋渡しで端末の機能を使う（Android の WebView はブラウザの読み上げが使えないため）。
 - `native/fonts/` アプリで使う文字だけに絞ったフォント。ことばを足して新しい漢字が増えたら `python scripts/native-fonts.py <TTFのフォルダ>` で作り直す。
-- Android の APK は GitHub Actions「スマホアプリ（Android）を作る」が作る（Artifacts からダウンロード）。
+- Android の APK は GitHub Actions「スマホアプリ（Android）を作る」が作り、リリース「android-preview」に置く（スマホで押すだけでダウンロード）。
 
 ## 進め方
 `npm ci && npm run build`。作業記録は `docs/作業記録.md`。ユーザーのTodoは `docs/TODO.md`。
