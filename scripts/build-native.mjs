@@ -3,7 +3,7 @@
 // 2) ネットに取りに行くもの（Google Fonts・計測・PWA）を外し、文字を絞ったフォントを中に入れる
 // 3) native/src/appHtml.generated.ts に書き出す（アプリはこれをネットなしで開く）
 import { execSync } from 'node:child_process'
-import { readFileSync, writeFileSync } from 'node:fs'
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -54,6 +54,7 @@ html = html.replace(
 )
 
 const out = join(root, 'native', 'src', 'appHtml.generated.ts')
+mkdirSync(dirname(out), { recursive: true })
 writeFileSync(
   out,
   `// 自動生成（npm run native:web）。手で直さない。\nconst appHtml: string = ${JSON.stringify(html)}\nexport default appHtml\n`,
