@@ -1,0 +1,46 @@
+{
+  "expo": {
+    "name": "ことばずかん",
+    "slug": "kotoba-zukan",
+    "version": "1.1.0",
+    "orientation": "default",
+    "icon": "./assets/icon.png",
+    "backgroundColor": "#9ad7f5",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "app.ymd.kotobazukan",
+      "infoPlist": {
+        "CFBundleAllowMixedLocalizations": true,
+        "CFBundleLocalizations": [
+          "ja"
+        ],
+        "ITSAppUsesNonExemptEncryption": false
+      }
+    },
+    "android": {
+      "package": "app.ymd.kotobazukan",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#FEEBB9"
+      },
+      "permissions": [],
+      "blockedPermissions": [
+        "android.permission.RECORD_AUDIO",
+        "android.permission.SYSTEM_ALERT_WINDOW",
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE"
+      ],
+      "predictiveBackGestureEnabled": false
+    },
+    "plugins": [
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#FEEBB9",
+          "image": "./assets/icon.png",
+          "imageWidth": 200
+        }
+      ]
+    ]
+  }
+}

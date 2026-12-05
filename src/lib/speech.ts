@@ -1,3 +1,7 @@
+import { isNativeApp, postToNative } from './native'
+
+export { isNativeApp }
+
 let speakToken = 0
 let voicesReady: Promise<SpeechSynthesisVoice[]> | null = null
 
@@ -57,6 +61,7 @@ function scoreVoice(v: SpeechSynthesisVoice, lang: SpeakLang): number {
 }
 
 export function listVoicesFor(lang: SpeakLang): SpeechSynthesisVoice[] {
+  if (isNativeApp()) return []
   if (typeof window === 'undefined' || !window.speechSynthesis) return []
   return window.speechSynthesis
     .getVoices()
@@ -110,11 +115,23 @@ export type SpeakOptions = {
 }
 
 export function speakText(text: string, lang: SpeakLang, options: SpeakOptions = {}): void {
+  const gentle = options.gentle !== false
+  if (isNativeApp()) {
+    speakToken += 1
+    if (options.withBlip !== false) softBlip()
+    postToNative({
+      type: 'speak',
+      text: text.trim(),
+      lang: lang === 'ja' ? 'ja-JP' : 'en-US',
+      rate: gentle ? (lang === 'ja' ? 0.86 : 0.88) : 0.96,
+      pitch: gentle ? 1.1 : 1.0,
+    })
+    return
+  }
   if (typeof window === 'undefined' || !window.speechSynthesis) return
   const token = ++speakToken
   window.speechSynthesis.cancel()
 
-  const gentle = options.gentle !== false
   const utter = new SpeechSynthesisUtterance(text.trim())
   utter.lang = lang === 'ja' ? 'ja-JP' : 'en-US'
   utter.rate = gentle ? (lang === 'ja' ? 0.84 : 0.88) : lang === 'ja' ? 0.94 : 0.96
@@ -145,16 +162,19 @@ export function speakText(text: string, lang: SpeakLang, options: SpeakOptions =
 
 export function stopSpeaking(): void {
   speakToken += 1
+  if (postToNative({ type: 'stop' })) return
   if (typeof window !== 'undefined' && window.speechSynthesis) {
     window.speechSynthesis.cancel()
   }
 }
 
 export function canSpeak(): boolean {
+  if (isNativeApp()) return true
   return typeof window !== 'undefined' && 'speechSynthesis' in window
 }
 
 export function bestVoiceLabel(lang: SpeakLang): string {
+  if (isNativeApp()) return 'この端末の声'
   const v = pickVoice(lang)
   return v?.name ?? '（端末の標準）'
 }

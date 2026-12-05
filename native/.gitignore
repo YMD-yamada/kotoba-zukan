@@ -1,0 +1,8 @@
+node_modules/
+.expo/
+android/
+ios/
+dist/
+src/appHtml.generated.ts
+*.apk
+*.aab

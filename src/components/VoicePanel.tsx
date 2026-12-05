@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import {
   bestVoiceLabel,
+  isNativeApp,
   listVoicesFor,
   speakText,
   warmUpVoices,
@@ -42,13 +43,21 @@ export function VoicePanel() {
     })
   }
 
+  const native = isNativeApp()
+
   return (
     <section className="voice-panel">
       <h2>こえの設定</h2>
+      {native ? (
+        <p className="voice-panel__hint">
+          端末の読み上げの声で話します。声の種類は端末の設定で変えられます。
+        </p>
+      ) : (
       <p className="voice-panel__hint">
-        できるだけ人間に近い声（Neural / Natural）を自動で選びます。Microsoft Edge だと日本語が特に自然なことが多いです。いまのおすすめ:{' '}
+        自然な声を自動で選びます。いまの声:{' '}
         <strong>{bestVoiceLabel('ja')}</strong>
       </p>
+      )}
 
       <label className="toggle">
         <input
@@ -59,6 +68,7 @@ export function VoicePanel() {
         やさしい読み上げ（ゆっくりめ）
       </label>
 
+      {!native && (
       <label className="voice-panel__select">
         <span>日本語の声</span>
         <select
@@ -73,10 +83,12 @@ export function VoicePanel() {
           ))}
         </select>
       </label>
+      )}
       <button type="button" className="btn btn--ghost btn--wide" onClick={() => preview('ja')}>
         日本語をためす
       </button>
 
+      {!native && (
       <label className="voice-panel__select">
         <span>英語の声</span>
         <select
@@ -91,6 +103,7 @@ export function VoicePanel() {
           ))}
         </select>
       </label>
+      )}
       <button type="button" className="btn btn--ghost btn--wide" onClick={() => preview('en')}>
         英語をためす
       </button>

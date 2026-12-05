@@ -1,11 +1,14 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import { VitePWA } from 'vite-plugin-pwa'
+import { viteSingleFile } from 'vite-plugin-singlefile'
 
-export default defineConfig({
+// mode=native: スマホアプリ（native/）に入れる1ファイルの HTML を作る。ネットなしで動かすため PWA は使わない
+export default defineConfig(({ mode }) => ({
   // Electron file:// 読み込み用。Web デプロイでは Vercel が相対パスで問題なし
   base: './',
-  plugins: [
+  build: mode === 'native' ? { outDir: 'dist-native', assetsInlineLimit: 100_000_000 } : undefined,
+  plugins: mode === 'native' ? [react(), viteSingleFile()] : [
     react(),
     VitePWA({
       registerType: 'autoUpdate',
@@ -37,4 +40,4 @@ export default defineConfig({
       },
     }),
   ],
-})
+}))

@@ -1,0 +1,64 @@
+name: スマホアプリ（Android）を作る
+
+# native/ のアプリを Android 用ファイル（APK）にする。
+# できた APK は「試し版（android-preview）」に置く。スマホでリンクを押すだけでダウンロードできる。
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'native/**'
+      - 'src/**'
+      - 'scripts/build-native.mjs'
+      - '.github/workflows/native-android.yml'
+
+concurrency:
+  group: native-android-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            native/package-lock.json
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - name: 画面をアプリ用の1ファイルにする
+        run: |
+          npm ci
+          npm run native:web
+      - name: アプリの部品を入れる
+        working-directory: native
+        run: |
+          npm ci
+          npx expo prebuild --platform android --no-install
+        env:
+          CI: '1'
+      - name: APK を作る
+        working-directory: native/android
+        run: ./gradlew assembleRelease --no-daemon -PreactNativeArchitectures=arm64-v8a,armeabi-v7a
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kotoba-zukan-android
+          path: native/android/app/build/outputs/apk/release/*.apk
+          retention-days: 30
+      - name: 試し版として置く（スマホで押すだけでダウンロード）
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp native/android/app/build/outputs/apk/release/app-release.apk kotoba-zukan.apk
+          gh release delete android-preview --yes --cleanup-tag || true
+          gh release create android-preview kotoba-zukan.apk --prerelease --target "$GITHUB_SHA" \
+            --title "Android 試し版" --notes "スマホにそのまま入れて試すための版です（ストア版ではありません）。"
