@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react'
 import {
+  AMAZON_ASSOCIATE_DISCLOSURE,
   buildAmazonCoverUrl,
   buildAmazonUrlForAsin,
   hasAffiliateTag,
@@ -257,12 +258,11 @@ export function BookScreen() {
         <h3>広告・アフィリエイト表示</h3>
         {affiliate ? (
           <p>
-            当サイトは Amazon のアソシエイトとして適格販売により収入を得る場合があります。リンク経由の購入で価格が変わることはありません。
+            {AMAZON_ASSOCIATE_DISCLOSURE}リンク経由で買っても、価格は変わりません。
           </p>
         ) : (
           <p>
-            現在、アフィリエイトタグは未設定のため、通常の商品リンクを表示しています。収益化する場合は
-            <code>VITE_AMAZON_ASSOCIATE_TAG</code> を設定してください。
+            いまは紹介報酬のない、ふつうの商品リンクです。
           </p>
         )}
         <p>

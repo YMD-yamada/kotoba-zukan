@@ -24,7 +24,7 @@
 | 非公式明示 | ホーム・おすすめ本・について画面で明示 |
 | 個人情報 | 収集しない。localStorage のみ（端末内） |
 | 子ども向けトラッキング | アクセス解析・広告 SDK・行動計測なし |
-| アフィリエイト | `VITE_AMAZON_ASSOCIATE_TAG`（公開可）。未設定・形式不正時は通常リンク |
+| アフィリエイト | 既定のトラッキングIDは `ymddev08-22`（ymd dev、公開可）。`VITE_AMAZON_ASSOCIATE_TAG` で上書き、空文字・形式不正時は通常リンク。表示は運営規約 第5条の文言「Amazonのアソシエイトとして、ymd devは適格販売により収入を得ています。」 |
 | 外部リンク | https のみ。`noopener noreferrer`。Amazon は `sponsored` |
 | 表示 | 広告・アフィリエイトである旨、提携なしを明示 |
 | CSP | index.html に緩和 CSP（PWA・フォント・TTS 互換） |
@@ -49,6 +49,6 @@
 
 ## 収益化メモ
 
-- タグ設定: `.env` に `VITE_AMAZON_ASSOCIATE_TAG=yourtag-22`
+- タグ: 既定で `ymddev08-22`（2026-12-19 ymd 登録）。変えるときだけ `.env` に `VITE_AMAZON_ASSOCIATE_TAG=...`
 - 楽天など他 ASP を足す場合も、各規約と景品表示法の表示を追加すること
 - 価格・在庫は販売サイト側の表示が正。アプリ内に独自価格を書かない
