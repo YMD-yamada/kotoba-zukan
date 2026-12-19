@@ -97,8 +97,14 @@ export const RECOMMENDED_BOOK = RECOMMENDED_BOOKS[0]
 
 const ASSOCIATE_TAG_RE = /^[a-zA-Z0-9-]{1,64}$/
 
+/** ymd dev のAmazonアソシエイトのトラッキングID（公開してよい値）。VITE_AMAZON_ASSOCIATE_TAG で上書き、空文字で付けない */
+export const DEFAULT_ASSOCIATE_TAG = 'ymddev08-22'
+
+/** Amazonアソシエイト・プログラム運営規約 第5条で求められる表示（名称は ymd dev） */
+export const AMAZON_ASSOCIATE_DISCLOSURE = 'Amazonのアソシエイトとして、ymd devは適格販売により収入を得ています。'
+
 function sanitizeAssociateTag(raw?: string): string {
-  const tag = (raw ?? import.meta.env.VITE_AMAZON_ASSOCIATE_TAG ?? '').trim()
+  const tag = (raw ?? import.meta.env.VITE_AMAZON_ASSOCIATE_TAG ?? DEFAULT_ASSOCIATE_TAG).trim()
   if (!tag || !ASSOCIATE_TAG_RE.test(tag)) return ''
   return tag
 }

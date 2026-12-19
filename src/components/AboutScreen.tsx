@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { AMAZON_ASSOCIATE_DISCLOSURE } from '../lib/affiliate'
 import { TOTAL_WORDS } from '../data'
 import { VoicePanel } from './VoicePanel'
 import { isNativeApp, postToNative } from '../lib/native'
@@ -68,7 +69,7 @@ export function AboutScreen({ onOpenBooks }: { onOpenBooks: () => void }) {
         <summary>くわしく（権利・プライバシー）</summary>
         <ul>
           <li>市販の図鑑の写真・文章・音声は使っていません。絵は端末の絵文字です</li>
-          <li>本のリンクは紹介です（Amazon は紹介報酬が出る場合があります）。出版社の公式アプリではありません</li>
+          <li>本のリンクは紹介です。{AMAZON_ASSOCIATE_DISCLOSURE}出版社の公式アプリではありません</li>
         </ul>
         <ul>
           {native ? (
