@@ -5,6 +5,8 @@ import { VoicePanel } from './VoicePanel'
 import { isNativeApp, postToNative } from '../lib/native'
 
 const SHARE_URL = 'https://kotoba-zukan.vercel.app/'
+const FEEDBACK_URL =
+  'https://docs.google.com/forms/d/e/1FAIpQLSdj0JGplGE4e5N6ROmAaeojQZ1PVVADmL-7L0voqV3DED5pWA/viewform'
 const SHARE_TEXT =
   'ちいさなことばずかん — タッチでよめる・あそべる子ども向けことば図鑑（無料・アカウント不要）'
 
@@ -64,6 +66,13 @@ export function AboutScreen({ onOpenBooks }: { onOpenBooks: () => void }) {
             {shareNote}
           </p>
         ) : null}
+      </div>
+      <div className="about__block">
+        <h2>ご意見・ご要望</h2>
+        <p>「このことばを入れてほしい」「ここが使いにくい」など、ひとことでも届くとうれしいです（ログイン不要）。</p>
+        <a className="btn btn--secondary" href={FEEDBACK_URL} target="_blank" rel="noopener noreferrer">
+          ご意見フォームを開く
+        </a>
       </div>
       <details className="about__block about__more">
         <summary>くわしく（権利・プライバシー）</summary>
