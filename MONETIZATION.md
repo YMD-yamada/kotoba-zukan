@@ -19,7 +19,7 @@
 - Implementation: スタブ / フラグ OFF（タグ未設定時はアフィリエイト非表示でよい）
 - Feature flag: `MONETIZATION_ENABLED=false` 相当（アフィリエイトタグ未設定＝無効）
 - UI stub: 本選び比較など既存導線に「紹介リンク」枠を将来接続
-- 本番: https://kotoba-zukan.vercel.app （公開済・HP掲載済）
+- 本番: https://kotoba-zukan-ymd.pages.dev （公開済・HP掲載済）
 
 ## Cost vs revenue
 

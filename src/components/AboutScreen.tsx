@@ -4,7 +4,7 @@ import { TOTAL_WORDS } from '../data'
 import { VoicePanel } from './VoicePanel'
 import { isNativeApp, postToNative } from '../lib/native'
 
-const SHARE_URL = 'https://kotoba-zukan.vercel.app/'
+const SHARE_URL = 'https://kotoba-zukan-ymd.pages.dev/'
 const FEEDBACK_URL =
   'https://docs.google.com/forms/d/e/1FAIpQLSdj0JGplGE4e5N6ROmAaeojQZ1PVVADmL-7L0voqV3DED5pWA/viewform'
 const SHARE_TEXT =
