@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://kotoba-zukan.vercel.app/sitemap.xml
+Sitemap: https://kotoba-zukan-ymd.pages.dev/sitemap.xml

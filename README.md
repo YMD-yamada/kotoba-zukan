@@ -1,6 +1,6 @@
 # ちいさなことばずかん
 
-**公開URL:** https://kotoba-zukan.vercel.app/
+**公開URL:** https://kotoba-zukan-ymd.pages.dev/
 
 子ども向けオリジナルことば図鑑（Web / PWA）。タッチで日本語・英語を読み上げ、もじ練習・クイズ・あそび、オフライン利用に対応します。アカウント不要・個人情報のサーバー送信なし。
 
@@ -8,7 +8,7 @@
 
 ## いますぐ使う
 
-1. ブラウザで開く → https://kotoba-zukan.vercel.app/
+1. ブラウザで開く → https://kotoba-zukan-ymd.pages.dev/
 2. 対応ブラウザなら「アプリをインストール」（PWA）でホーム画面追加・オフライン利用
 3. Windows なら `npm run dist:win` で portable EXE（`release/`）
 
